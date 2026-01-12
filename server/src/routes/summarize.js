@@ -41,7 +41,7 @@ async function summarizeRoute(fastify, options) {
       }
 
       try {
-        const summary = await summarizeWithOpenAI(content, url);
+        const summary = await summarizeWithOllama(content, url);
         return { summary };
       } catch (err) {
         request.log.error(err);

@@ -1,13 +1,11 @@
 // background.js – service worker
-const BACKEND_URL = 'http://127.0.0.1:3000/summarize'; // <- change later
 
-/**
- * Called from popup when the user clicks “Summarize”.
- */
+const BACKEND_URL = 'http://127.0.0.1:3000/summarize';
+const SAFE_LIMIT = 3500; // speed-optimized
+
 chrome.runtime.onMessage.addListener((msg, sender, respond) => {
   if (msg?.type !== 'START_SUMMARY') return;
 
-  // 1️⃣ Get the active tab
   chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
     const tab = tabs[0];
     if (!tab?.id) {
@@ -15,26 +13,27 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
       return;
     }
 
-    // 2️⃣ Ask the content script for page text
     chrome.tabs.sendMessage(tab.id, { type: 'GET_PAGE_TEXT' }, contentResp => {
       if (chrome.runtime.lastError) {
-        respond({ error: chrome.runtime.lastError.message });
+        respond({ error: 'This page cannot be summarized.' });
         return;
       }
 
-      const { text } = contentResp;
-      if (!text) {
+      if (!contentResp?.text) {
         respond({ error: 'Unable to extract page text.' });
         return;
       }
 
-      // 3️⃣ Call the remote summarizer
+      // ✅ SAFE usage of text (inside callback)
+      const safeText = contentResp.text.slice(0, SAFE_LIMIT);
+
       fetch(BACKEND_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ url: tab.url, content: text })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          url: tab.url,
+          content: safeText
+        })
       })
         .then(r => r.json())
         .then(data => {
@@ -48,6 +47,6 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
     });
   });
 
-  // Async response, keep the message channel open
+  // keep message channel open
   return true;
 });
