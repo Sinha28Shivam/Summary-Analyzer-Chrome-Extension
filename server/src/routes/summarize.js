@@ -1,4 +1,5 @@
 // src/routes/summarize.js
+const { summarizeWithOllama } = require('../plugins/ollama');
 const { summarizeWithOpenAI } = require('../plugins/openai');
 
 async function summarizeRoute(fastify, options) {

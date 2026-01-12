@@ -1,16 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Summary</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Summary</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <h2>Webpage Summary</h2>
-    <button id="summarizeBtn">Summarize this page</button>
-    <div id="status"></div>
-    <pre id="output"></pre>
+  <div class="card">
+    <div class="header">
+      <h1>AI Summary</h1>
+      <p>Instant webpage insights</p>
+    </div>
 
-    <script src="popup.js"></script>
+    <button id="summarizeBtn">✨ Summarize Page</button>
+
+    <div id="status" class="status"></div>
+
+    <div id="output" class="output">
+      <span class="placeholder">Summary will appear here…</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
 </body>
 </html>
