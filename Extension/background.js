@@ -1,7 +1,7 @@
 // background.js – service worker
 
 const BACKEND_URL = 'http://127.0.0.1:3000/summarize';
-const SAFE_LIMIT = 3500; // speed-optimized
+const SAFE_LIMIT = 3500; 
 
 chrome.runtime.onMessage.addListener((msg, sender, respond) => {
   if (msg?.type !== 'START_SUMMARY') return;
@@ -24,7 +24,7 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
         return;
       }
 
-      // ✅ SAFE usage of text (inside callback)
+      
       const safeText = contentResp.text.slice(0, SAFE_LIMIT);
 
       fetch(BACKEND_URL, {
