@@ -53,7 +53,7 @@ function speakText(text){
   speechSynthesis.cancel();
   function startSpeaking(){
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
+    utterance.lang = 'hi-IN';
     utterance.rate = 1;
     utterance.pitch = 1;
     speechSynthesis.speak(utterance);
